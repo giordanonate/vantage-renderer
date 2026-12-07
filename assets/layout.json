@@ -1,0 +1,151 @@
+{
+ "note": "Trade view layout. Blocks drop in list order by default. x, y: top-left on the 1920-wide canvas; w: width the block is scaled to; h: crop height (null = run to the canvas bottom).",
+ "background": "#f2f3f5",
+ "blocks": [
+  {
+   "name": "About",
+   "file": "assets/blocks/about.webp",
+   "x": 25,
+   "y": 997,
+   "w": 441,
+   "h": null
+  },
+  {
+   "name": "Token transfers",
+   "file": "assets/blocks/token-transfers.webp",
+   "x": 485,
+   "y": 1022,
+   "w": 950,
+   "h": null
+  },
+  {
+   "name": "Fundamentals",
+   "file": "assets/blocks/fundamentals.webp",
+   "x": 1454,
+   "y": 1022,
+   "w": 441,
+   "h": null
+  },
+  {
+   "name": "Top holders",
+   "file": "assets/blocks/top-holders.webp",
+   "x": 25,
+   "y": 504,
+   "w": 441,
+   "h": 484
+  },
+  {
+   "name": "Watchlist",
+   "file": "assets/blocks/watchlist.webp",
+   "x": 25,
+   "y": 177,
+   "w": 441,
+   "h": 310
+  },
+  {
+   "name": "Trading chart",
+   "file": "assets/blocks/trading-chart.webp",
+   "x": 485,
+   "y": 177,
+   "w": 951,
+   "h": 836
+  },
+  {
+   "name": "Trade panel",
+   "file": "assets/blocks/trade-panel.webp",
+   "x": 1454,
+   "y": 177,
+   "w": 441,
+   "h": 836
+  }
+ ],
+ "nav": {
+  "file": "assets/blocks/nav.webp",
+  "items": [
+   [
+    22,
+    104,
+    118,
+    152
+   ],
+   [
+    40,
+    40,
+    82,
+    78
+   ],
+   [
+    108,
+    32,
+    362,
+    84
+   ],
+   [
+    126,
+    104,
+    220,
+    152
+   ],
+   [
+    226,
+    104,
+    350,
+    152
+   ],
+   [
+    356,
+    104,
+    490,
+    152
+   ],
+   [
+    388,
+    36,
+    511,
+    80
+   ],
+   [
+    496,
+    104,
+    544,
+    152
+   ],
+   [
+    526,
+    44,
+    598,
+    70
+   ],
+   [
+    630,
+    44,
+    706,
+    70
+   ],
+   [
+    1318,
+    46,
+    1342,
+    70
+   ],
+   [
+    1370,
+    46,
+    1394,
+    70
+   ],
+   [
+    1724,
+    32,
+    1898,
+    84
+   ],
+   [
+    1744,
+    104,
+    1898,
+    152
+   ]
+  ]
+ }
+}

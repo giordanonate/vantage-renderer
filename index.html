@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantage push-in renderer | LightWork</title>
+<meta name="description" content="A browser renderer that animates a trading-terminal UI and composites it onto a tracked screen in a camera push-in, then exports the shot as an MP4.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back">Push-in renderer | <a href="blocks.html">Terminal build</a></p>
+    <h1>Vantage push-in renderer</h1>
+    <p class="lede">The camera pushes into a computer screen and ends on the screen content full frame. This page renders that shot live in your browser. It builds the trading-terminal UI frame by frame on a canvas, pins it onto the tracked screen in the footage with WebGL, and exports the finished shot as an MP4. Built by LightWork for the Metaplex Vantage launch.</p>
+  </header>
+
+  <div class="grid">
+    <section aria-label="Preview">
+      <div class="stage">
+        <canvas id="out" width="1920" height="1080" aria-label="Rendered shot"></canvas>
+        <div class="transport">
+          <button class="btn" id="play">Pause</button>
+          <input type="range" id="scrub" min="0" max="310" value="0" aria-label="Frame">
+          <span class="tc" id="tc"></span>
+        </div>
+      </div>
+      <p class="status" id="status">Loading</p>
+    </section>
+
+    <aside class="panel">
+      <div class="field"><span class="lab">Shot</span>
+        <div class="seg" role="group" aria-label="Shot">
+          <button class="btn" data-shot="sky" aria-pressed="true">Sky | desktop</button>
+          <button class="btn" data-shot="space" aria-pressed="false">Space | laptop</button>
+        </div></div>
+      <div class="field"><label for="source">Screen content</label>
+        <select id="source"><option value="terminal">Terminal build (rendered live)</option><option value="upload">Your image or video</option></select>
+        <input type="file" id="file" accept="image/*,video/*" hidden></div>
+      <fieldset id="termControls">
+        <legend>Terminal build</legend>
+        <div class="field"><label for="order">Drop order</label>
+          <select id="order"><option value="bottom">Bottom row first</option><option value="top">Top row first</option><option value="columns">Column by column</option><option value="random">Shuffled</option></select></div>
+        <div class="field"><label for="stagger">Stagger <b id="v-stagger"></b></label><input type="range" id="stagger" min="1" max="12" value="5"></div>
+        <div class="field"><label for="travel">Fall time <b id="v-travel"></b></label><input type="range" id="travel" min="3" max="30" value="11"></div>
+        <div class="field"><label for="ease">Easing</label>
+          <select id="ease"><option value="cubic">Ease-out cubic</option><option value="quint">Ease-out quint</option><option value="expo">Ease-out expo</option><option value="linear">Linear</option></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="field"><label for="glow">Glow <b id="v-glow"></b></label><input type="range" id="glow" min="0" max="25" value="10"></div>
+        <div class="field"><label for="feather">Edge softness <b id="v-feather"></b></label><input type="range" id="feather" min="5" max="40" value="10"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="glare" checked> Glare and falloff</label>
+          <label><input type="checkbox" id="grain" checked> Grain</label>
+          <label><input type="checkbox" id="showPlate"> Show raw plate</label>
+        </div>
+      </fieldset>
+      <button class="btn pri wide" id="export">Export MP4</button>
+      <button class="btn wide" id="reset">Reset to delivered settings</button>
+    </aside>
+  </div>
+
+  <section class="cards">
+    <article><h2>What it renders</h2>
+      <p>A 6.2 second, 50fps camera push into a screen: a desktop above the clouds (Sky) or a laptop above the earth (Space). As the camera arrives, the screen content fills the frame. On the laptop, the display's rounded corners straighten to square as it fills. The screen content is a trading terminal assembling itself: blocks fall in one at a time with eased motion and motion blur, then the nav items fade on.</p></article>
+    <article><h2>What drives it</h2>
+      <ul>
+        <li><b>Tracking data</b> (<code>assets/*/track.json</code>): for every frame, the screen's four corners, its corner radius, how far the shot has settled onto the clean UI, and which moment of the content to show.</li>
+        <li><b>Layout</b> (<code>assets/layout.json</code>): where each UI block sits and how it is cropped.</li>
+        <li><b>Parameters</b>: drop order, stagger, fall time and easing for the build; glow, edge softness, glare and grain for the screen.</li>
+        <li>Every frame is a pure function of the frame number and these inputs, so the preview and the export match frame for frame.</li>
+      </ul></article>
+    <article><h2>How it exports</h2>
+      <p>Export steps the plate one frame at a time: seek, render the UI, composite, then hand the canvas to a WebCodecs <code>VideoEncoder</code> (H.264) with exact timestamps, muxed to MP4 with <code>mp4-muxer</code>. Browsers without WebCodecs fall back to <code>MediaRecorder</code> (WebM). The <a href="https://github.com/giordanonate/vantage-renderer/tree/main/python">python/</a> folder has the offline version used for the delivered 4K masters: NumPy and OpenCV render each frame and pipe raw RGB into FFmpeg (libx264).</p></article>
+  </section>
+
+  <footer>
+    <p>Design, direction and motion: Nathan Giordano, LightWork (<a href="https://lightwork.art">lightwork.art</a>). Code written with Claude (Anthropic) under that direction. Source: <a href="https://github.com/giordanonate/vantage-renderer">github.com/giordanonate/vantage-renderer</a>.</p>
+  </footer>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
