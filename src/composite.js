@@ -91,7 +91,8 @@ export class Compositor {
     gl.uniform2f(this.u('radius'), frame.rt, frame.rb);
     gl.uniform1f(this.u('feather'), style.feather); gl.uniform1f(this.u('glow'), style.glow); gl.uniform1f(this.u('halo'), style.halo);
     gl.uniform1f(this.u('glare'), style.glare); gl.uniform1f(this.u('grain'), style.grain);
-    gl.uniform1f(this.u('clean'), frame.clean); gl.uniform1f(this.u('seed'), Math.random() * 100);
+    gl.uniform1f(this.u('clean'), frame.clean);
+    gl.uniform1f(this.u('seed'), (track.frames.indexOf(frame) * 7.31) % 97);   // grain pattern fixed per frame, so preview and export match
     gl.uniform1f(this.u('showPlate'), style.showPlate ? 1 : 0);
     const b = this.blur.getContext('2d'); b.filter = 'blur(4px)'; b.drawImage(contentCanvas, 0, 0, 160, 100);
     const up = (i, src) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); };
